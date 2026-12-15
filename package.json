@@ -1,0 +1,22 @@
+{
+  "name": "vaultx-cloud-panel",
+  "version": "5.0.0",
+  "type": "module",
+  "private": true,
+  "description": "VaultX v5 Live Device Panel with Cloud Gateway, SQLite Storage, Telegram Collector & Admin Panel",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}

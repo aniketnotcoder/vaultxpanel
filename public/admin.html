@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>VaultX Admin Vault</title>
+  <meta name="theme-color" content="#0A0B0E" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M13 2.5H35L45.5 13V35L35 45.5H13L2.5 35V13L13 2.5Z' fill='%230D1017' stroke='%232F374A' stroke-width='2'/%3E%3Cpath d='M10.8 14H16.2L22.3 28.4L25.5 21L29.1 23.1L24.2 34.4H20.3L10.8 14Z' fill='%23F4F6FA'/%3E%3Cpath d='M23.2 14H28.3L37.4 34.4H32.2L23.2 14Z' fill='%23D4FF4F'/%3E%3Cpath d='M33.2 14H38.2L30.2 25.6L27.5 22L33.2 14Z' fill='%23D4FF4F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    /* ==========================================================================
+       VAULTX ADMIN VAULT — MATCHING NEUBRUTALIST OBSIDIAN × ACID VOLT (#D4FF4F)
+       ========================================================================== */
+    :root {
+      --vx-bg: #0A0B0E;
+      --vx-bg-2: #0F1116;
+      --vx-surface: #13161D;
+      --vx-surface-2: #1A1E28;
+      --vx-surface-hover: #212633;
+      --vx-border: #2B3140;
+      --vx-border-strong: #40495E;
+      --vx-border-subtle: #1E232F;
+
+      --vx-text: #F4F6FA;
+      --vx-text-2: #9AA3B5;
+      --vx-text-muted: #667085;
+
+      --vx-volt: #D4FF4F;
+      --vx-volt-hover: #E3FF80;
+      --vx-volt-ink: #090A0D;
+      --vx-volt-dim: rgba(212, 255, 79, 0.12);
+      --vx-volt-border: rgba(212, 255, 79, 0.45);
+
+      --vx-online: #2EE59D;
+      --vx-online-dim: rgba(46, 229, 157, 0.12);
+      --vx-online-border: rgba(46, 229, 157, 0.36);
+
+      --vx-warn: #FFB648;
+      --vx-warn-dim: rgba(255, 182, 72, 0.12);
+      --vx-warn-border: rgba(255, 182, 72, 0.38);
+
+      --vx-err: #FF5C77;
+      --vx-err-dim: rgba(255, 92, 119, 0.12);
+      --vx-err-border: rgba(255, 92, 119, 0.38);
+
+      --vx-info: #7E9BFF;
+      --vx-info-dim: rgba(126, 155, 255, 0.12);
+      --vx-info-border: rgba(126, 155, 255, 0.38);
+
+      --vx-card-col: #C084FC;
+      --vx-card-dim: rgba(192, 132, 252, 0.12);
+      --vx-card-border: rgba(192, 132, 252, 0.38);
+
+      --vx-shadow-sm: 2px 2px 0 #000000;
+      --vx-shadow-md: 3px 3px 0 #000000;
+      --vx-shadow-lg: 5px 5px 0 #000000;
+
+      --vx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --vx-spring: cubic-bezier(0.34, 1.52, 0.64, 1);
+
+      --app-font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --app-font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+      --app-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--vx-bg);
+      color: var(--vx-text);
+      font-family: var(--app-font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--vx-volt); color: #090A0D; }
+    * { scrollbar-width: thin; scrollbar-color: #2E3545 transparent; }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-thumb { background: #2E3545; border-radius: 3px; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    input, textarea, select { caret-color: var(--vx-volt); }
+    :focus-visible { outline: 2px solid var(--vx-volt); outline-offset: 2px; }
+
+    .vx-display { font-family: var(--app-font-display); }
+    .vx-mono { font-family: var(--app-font-mono); }
+    .vx-num { font-family: var(--app-font-display); font-variant-numeric: tabular-nums; }
+
+    .vx-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    .vx-container {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+    @media (min-width: 768px) { .vx-container { padding: 0 20px; } }
+
+    /* Mechanical Buttons */
+    .vx-btn-volt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--vx-volt);
+      color: var(--vx-volt-ink);
+      border: 1.5px solid #000;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-family: var(--app-font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--vx-shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 90ms var(--vx-ease), box-shadow 90ms, background-color 120ms;
+    }
+    .vx-btn-volt:hover:not(:disabled) { background: var(--vx-volt-hover); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #000; }
+    .vx-btn-volt:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 #000; }
+    .vx-btn-volt:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .vx-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--vx-surface-2);
+      color: var(--vx-text-2);
+      border: 1.5px solid var(--vx-border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--vx-shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 90ms var(--vx-ease), box-shadow 90ms, border-color 140ms, color 140ms, background-color 140ms;
+    }
+    .vx-btn-ghost:hover:not(:disabled) { background: var(--vx-surface-hover); border-color: var(--vx-border-strong); color: var(--vx-text); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #000; }
+    .vx-btn-ghost:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 #000; }
+    .vx-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    .vx-btn-ghost.err { color: var(--vx-err); border-color: var(--vx-err-border); background: var(--vx-err-dim); }
+    .vx-btn-ghost.ok { color: var(--vx-online); border-color: var(--vx-online-border); background: var(--vx-online-dim); }
+    .vx-btn-ghost.info { color: var(--vx-info); border-color: var(--vx-info-border); background: var(--vx-info-dim); }
+    .vx-btn-ghost.warn { color: var(--vx-warn); border-color: var(--vx-warn-border); background: var(--vx-warn-dim); }
+
+    .vx-icbtn {
+      width: 34px; height: 34px;
+      border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      background: var(--vx-surface-2);
+      border: 1.5px solid var(--vx-border);
+      color: var(--vx-text-2);
+      box-shadow: var(--vx-shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 90ms var(--vx-ease), box-shadow 90ms, border-color 140ms, color 140ms, background-color 140ms;
+    }
+    .vx-icbtn:hover:not(:disabled) { background: var(--vx-surface-hover); border-color: var(--vx-border-strong); color: var(--vx-text); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #000; }
+    .vx-icbtn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 #000; }
+    .vx-icbtn.sm { width: 29px; height: 29px; }
+    .vx-icbtn.err:hover { border-color: var(--vx-err); color: var(--vx-err); background: var(--vx-err-dim); }
+    .vx-icbtn.volt { border-color: var(--vx-volt-border); color: var(--vx-volt); background: var(--vx-volt-dim); }
+
+    .vx-input, .vx-textarea, .vx-select {
+      width: 100%;
+      background: var(--vx-bg-2);
+      border: 1.5px solid var(--vx-border);
+      border-radius: 7px;
+      color: var(--vx-text);
+      font-size: 12.5px;
+      padding: 8px 11px;
+      outline: none;
+      transition: border-color 140ms, box-shadow 140ms;
+    }
+    .vx-select { width: auto; height: 32px; padding: 0 9px; font-family: var(--app-font-mono); font-size: 11px; font-weight: 600; cursor: pointer; background: var(--vx-surface); box-shadow: 1.5px 1.5px 0 #000; }
+    .vx-input::placeholder, .vx-textarea::placeholder { color: var(--vx-text-muted); }
+    .vx-input:focus, .vx-textarea:focus, .vx-select:focus {
+      border-color: var(--vx-volt);
+      box-shadow: 2px 2px 0 rgba(212, 255, 79, 0.32);
+    }
+    .vx-textarea { resize: vertical; min-height: 82px; font-family: var(--app-font-mono); font-size: 11.5px; }
+
+    /* Header */
+    .vx-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(10, 11, 14, 0.96);
+      border-bottom: 1.5px solid var(--vx-border);
+    }
+    .vx-header-in {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 9px 0; flex-wrap: wrap;
+    }
+    .vx-brand { display: flex; align-items: center; gap: 9px; }
+    .vx-brand-name { font-family: var(--app-font-display); font-size: 16px; font-weight: 700; letter-spacing: 0.08em; line-height: 1; }
+    .vx-brand-name span { color: var(--vx-volt); }
+    .vx-brand-sub { font-family: var(--app-font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vx-text-muted); margin-top: 3px; }
+    .vx-h-acts { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    /* Telemetry Strip */
+    .vx-subbar { background: var(--vx-bg-2); border-bottom: 1.5px solid var(--vx-border); padding: 11px 0; }
+    .vx-subbar-stack { display: flex; flex-direction: column; gap: 10px; }
+    .vx-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--vx-surface);
+      border: 1.5px solid var(--vx-border);
+      border-radius: 8px;
+      box-shadow: var(--vx-shadow-sm);
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .vx-stat-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .vx-stat-cell {
+      padding: 8px 11px;
+      border-right: 1px solid var(--vx-border-subtle);
+      border-bottom: 1px solid var(--vx-border-subtle);
+    }
+    @media (min-width: 768px) { .vx-stat-cell { border-bottom: none; } }
+    .vx-stat-cell:last-child { border-right: none; }
+    .vx-stat-k { font-family: var(--app-font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vx-text-muted); display: flex; align-items: center; gap: 5px; }
+    .vx-stat-v { font-family: var(--app-font-display); font-size: 18px; font-weight: 700; margin-top: 2px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+    /* GSAP Sliding Capsule Tabs */
+    .vx-seg-scroll { overflow-x: auto; max-width: 100%; scrollbar-width: none; padding-bottom: 2px; }
+    .vx-seg-scroll::-webkit-scrollbar { display: none; }
+    .vx-seg-track {
+      position: relative; display: inline-flex; align-items: center; gap: 2px;
+      padding: 3px; border-radius: 9px;
+      background: var(--vx-surface); border: 1.5px solid var(--vx-border);
+      box-shadow: 2px 2px 0 #000; isolation: isolate;
+    }
+    .vx-seg-pill {
+      position: absolute; top: 3px; left: 0; height: calc(100% - 6px);
+      border-radius: 6px; background: var(--vx-volt); border: 1.5px solid #000;
+      box-shadow: 1.5px 1.5px 0 #000; z-index: 0; pointer-events: none;
+      will-change: transform, width;
+    }
+    .vx-seg-btn {
+      position: relative; z-index: 1; flex-shrink: 0; height: 28px; padding: 0 12px;
+      border-radius: 6px; background: transparent; border: none;
+      color: var(--vx-text-2); font-family: var(--app-font-mono); font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;
+      transition: color 140ms;
+    }
+    .vx-seg-btn:hover { color: var(--vx-text); }
+    .vx-seg-btn.is-active { color: #090A0D !important; }
+    .vx-seg-cnt { font-size: 9.5px; font-weight: 800; padding: 0 5px; line-height: 16px; border-radius: 4px; background: var(--vx-surface-2); color: var(--vx-text-muted); }
+    .vx-seg-btn.is-active .vx-seg-cnt { background: rgba(9, 10, 13, 0.16); color: #090A0D; }
+
+    /* Badges */
+    .vx-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 4px;
+      font-family: var(--app-font-mono); font-size: 9.5px; font-weight: 700;
+      white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .vx-b-on { background: var(--vx-online-dim); color: var(--vx-online); border: 1px solid var(--vx-online-border); }
+    .vx-b-err { background: var(--vx-err-dim); color: var(--vx-err); border: 1px solid var(--vx-err-border); }
+    .vx-b-warn { background: var(--vx-warn-dim); color: var(--vx-warn); border: 1px solid var(--vx-warn-border); }
+    .vx-b-info { background: var(--vx-info-dim); color: var(--vx-info); border: 1px solid var(--vx-info-border); }
+    .vx-b-volt { background: var(--vx-volt-dim); color: var(--vx-volt); border: 1px solid var(--vx-volt-border); }
+    .vx-b-card { background: var(--vx-card-dim); color: var(--vx-card-col); border: 1px solid var(--vx-card-border); }
+    .vx-b-muted { background: var(--vx-surface-2); color: var(--vx-text-2); border: 1px solid var(--vx-border); }
+
+    /* Cards & Grids */
+    .vx-main { flex: 1; padding: 14px 0 36px; }
+    .vx-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .vx-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    @media (min-width: 760px) { .vx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1220px) { .vx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .vx-card {
+      background: var(--vx-surface);
+      border: 1.5px solid var(--vx-border);
+      border-radius: 9px;
+      padding: 12px;
+      box-shadow: var(--vx-shadow-md);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .vx-card.active-l { border-left: 3px solid var(--vx-online); }
+    .vx-card.err-l { border-left: 3px solid var(--vx-err); }
+    .vx-card.warn-l { border-left: 3px solid var(--vx-warn); }
+
+    .vx-box {
+      background: var(--vx-surface);
+      border: 1.5px solid var(--vx-border-strong);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--vx-shadow-lg);
+    }
+
+    .vx-key-row {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 9px; border-radius: 6px;
+      background: var(--vx-bg-2); border: 1px solid var(--vx-border);
+    }
+    .vx-key-txt {
+      flex: 1; min-width: 0; font-family: var(--app-font-mono); font-size: 11px;
+      color: var(--vx-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .vx-mini-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 25px; padding: 0 8px; border-radius: 5px;
+      font-family: var(--app-font-mono); font-size: 10px; font-weight: 700;
+      background: var(--vx-surface-2); border: 1px solid var(--vx-border);
+      color: var(--vx-text-2); cursor: pointer; white-space: nowrap;
+      transition: border-color 120ms, color 120ms, background-color 120ms;
+    }
+    .vx-mini-btn:hover:not(:disabled) { border-color: var(--vx-border-strong); color: var(--vx-text); background: var(--vx-surface-hover); }
+    .vx-mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .vx-mini-btn.volt { background: var(--vx-volt); color: #090A0D; border-color: #000; }
+    .vx-mini-btn.info { background: var(--vx-info-dim); color: var(--vx-info); border-color: var(--vx-info-border); }
+    .vx-mini-btn.warn { background: var(--vx-warn-dim); color: var(--vx-warn); border-color: var(--vx-warn-border); }
+    .vx-mini-btn.err { background: var(--vx-err-dim); color: var(--vx-err); border-color: var(--vx-err-border); }
+    .vx-mini-btn.ok { background: var(--vx-online-dim); color: var(--vx-online); border-color: var(--vx-online-border); }
+
+    .vx-metrics-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--vx-border-subtle); border-radius: 6px;
+      background: var(--vx-surface-2); overflow: hidden;
+    }
+    .vx-m3-cell { padding: 6px 8px; border-right: 1px solid var(--vx-border-subtle); }
+    .vx-m3-cell:last-child { border-right: none; }
+    .vx-m3-k { font-family: var(--app-font-mono); font-size: 8.5px; font-weight: 700; color: var(--vx-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .vx-m3-v { font-family: var(--app-font-display); font-size: 15px; font-weight: 700; margin-top: 1px; }
+
+    /* Login / Setup Page */
+    .vx-login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 14px; }
+    .vx-login-wrap { width: 100%; max-width: 410px; }
+    .vx-login-hero { text-align: center; margin-bottom: 18px; }
+    .vx-login-title { font-family: var(--app-font-display); font-size: 23px; font-weight: 700; letter-spacing: 0.14em; margin: 12px 0 0; }
+    .vx-login-title span { color: var(--vx-volt); }
+    .vx-login-sub { font-family: var(--app-font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vx-text-muted); margin-top: 5px; }
+
+    /* Modals */
+    .vx-modal-bg {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(5, 6, 9, 0.8);
+    }
+    .vx-modal {
+      width: 100%; max-width: 470px; max-height: 90vh; overflow-y: auto;
+      background: var(--vx-surface); border: 1.5px solid var(--vx-border-strong);
+      border-radius: 10px; padding: 18px; box-shadow: 6px 6px 0 #000;
+    }
+
+    /* Toggle Switch */
+    .vx-toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: 7px;
+      background: var(--vx-bg-2); border: 1px solid var(--vx-border);
+    }
+    .vx-switch {
+      width: 42px; height: 24px; border-radius: 99px; flex-shrink: 0;
+      background: var(--vx-surface-2); border: 1.5px solid var(--vx-border-strong);
+      position: relative; cursor: pointer; transition: background-color 160ms, border-color 160ms;
+    }
+    .vx-switch.on { background: var(--vx-volt); border-color: #000; }
+    .vx-switch::after {
+      content: ""; position: absolute; top: 2px; left: 2px;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: var(--vx-text); transition: transform 180ms var(--vx-spring), background-color 160ms;
+    }
+    .vx-switch.on::after { transform: translateX(18px); background: #090A0D; }
+
+    /* Log Feed */
+    .vx-log-row {
+      display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+      padding: 9px 11px; border-radius: 7px;
+      background: var(--vx-surface); border: 1px solid var(--vx-border);
+      font-size: 12px;
+    }
+
+    /* Toast */
+    .vx-toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 80;
+      padding: 9px 15px; border-radius: 7px;
+      background: var(--vx-surface); border: 1.5px solid var(--vx-volt);
+      box-shadow: 4px 4px 0 #000;
+      font-family: var(--app-font-mono); font-size: 11.5px; font-weight: 700; color: var(--vx-text);
+    }
+    .vx-toast.err { border-color: var(--vx-err); color: var(--vx-err); }
+
+    .vx-label {
+      display: block; font-family: var(--app-font-mono); font-size: 9.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--vx-text-muted); margin-bottom: 5px;
+    }
+    .vx-pill-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .vx-filter-chip {
+      height: 28px; padding: 0 10px; border-radius: 6px;
+      font-family: var(--app-font-mono); font-size: 10.5px; font-weight: 700;
+      background: var(--vx-surface); border: 1.5px solid var(--vx-border);
+      color: var(--vx-text-2); cursor: pointer; box-shadow: 1.5px 1.5px 0 #000;
+    }
+    .vx-filter-chip.on { background: var(--vx-volt); color: #090A0D; border-color: #000; }
+
+    .vx-beacon { display: inline-block; width: 7px; height: 7px; border-radius: 99px; background: var(--vx-online); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .vx-spin { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--vx-border-strong); border-top-color: var(--vx-volt); border-radius: 50%; animation: spin 0.7s linear infinite; }
+    .vx-settings-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 900px) { .vx-settings-grid { grid-template-columns: 1.35fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    (function () {
+      const React = window.React;
+      const ReactDOM = window.ReactDOM;
+      const h = React.createElement;
+      const { useState, useEffect, useRef, useMemo, useCallback, useLayoutEffect } = React;
+
+      function fmtTime(ts) {
+        if (!ts) return '—';
+        try {
+          return new Date(ts).toLocaleString('en-IN', {
+            day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true
+          });
+        } catch { return '—'; }
+      }
+
+      function fmtAgo(ts) {
+        if (!ts) return 'never';
+        const diff = Math.max(0, Date.now() - ts);
+        const s = Math.floor(diff / 1000);
+        if (s < 60) return s + 's ago';
+        const m = Math.floor(s / 60);
+        if (m < 60) return m + 'm ago';
+        const hr = Math.floor(m / 60);
+        if (hr < 24) return hr + 'h ago';
+        return Math.floor(hr / 24) + 'd ago';
+      }
+
+      function fmtLeft(exp) {
+        if (!exp) return 'Permanent';
+        const d = exp - Date.now();
+        if (d <= 0) return 'Expired';
+        const hrs = Math.floor(d / 3600000);
+        const mins = Math.floor((d % 3600000) / 60000);
+        if (hrs >= 24) return Math.floor(hrs / 24) + 'd ' + (hrs % 24) + 'h left';
+        if (hrs >= 1) return hrs + 'h ' + mins + 'm left';
+        return mins + 'm left';
+      }
+
+      function fmtUptime(sec) {
+        const s = Number(sec) || 0;
+        const d = Math.floor(s / 86400);
+        const hr = Math.floor((s % 86400) / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        if (d > 0) return d + 'd ' + hr + 'h';
+        if (hr > 0) return hr + 'h ' + m + 'm';
+        return m + 'm ' + (s % 60) + 's';
+      }
+
+      function copyTxt(text, onDone) {
+        const val = String(text || '');
+        if (!val) return;
+        const done = () => onDone && onDone();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done).catch(() => fallback());
+        } else fallback();
+        function fallback() {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = val;
+            ta.style.cssText = 'position:fixed;top:-9999px;opacity:0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            done();
+          } catch {}
+        }
+      }
+
+      async function api(url, opts = {}) {
+        const res = await fetch(url, {
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+          ...opts,
+          body: opts.body && typeof opts.body !== 'string' ? JSON.stringify(opts.body) : opts.body
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err = new Error(data.error || ('HTTP ' + res.status));
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      }
+
+      function VxLogo({ size = 34 }) {
+        return h('svg', { viewBox: '0 0 48 48', fill: 'none', width: size, height: size, style: { display: 'block', flexShrink: 0 } },
+          h('path', { d: 'M13 2.5H35L45.5 13V35L35 45.5H13L2.5 35V13L13 2.5Z', fill: '#0F121A', stroke: '#3F4961', strokeWidth: '2' }),
+          h('path', { d: 'M14.2 5.5H33.8L42.5 14.2V33.8L33.8 42.5H14.2L5.5 33.8V14.2L14.2 5.5Z', stroke: 'rgba(212,255,79,0.18)', strokeWidth: '1' }),
+          h('path', { d: 'M13.5 2.5H20.5M27.5 45.5H34.5', stroke: '#D4FF4F', strokeWidth: '2.2', strokeLinecap: 'square' }),
+          h('path', { d: 'M10.8 14H16.2L22.3 28.4L25.5 21L29.1 23.1L24.2 34.4H20.3L10.8 14Z', fill: '#F4F6FA' }),
+          h('path', { d: 'M23.2 14H28.3L37.4 34.4H32.2L23.2 14Z', fill: '#D4FF4F' }),
+          h('path', { d: 'M33.2 14H38.2L30.2 25.6L27.5 22L33.2 14Z', fill: '#D4FF4F' }),
+          h('rect', { x: '21.2', y: '36.5', width: '5.6', height: '2.2', rx: '1', fill: '#D4FF4F' })
+        );
+      }
+
+      function VxSlideTabs({ items, active, onChange }) {
+        const pillRef = useRef(null);
+        const btnMap = useRef({});
+        const initRef = useRef(false);
+
+        const sync = useCallback((animate) => {
+          const pill = pillRef.current;
+          const btn = btnMap.current[active];
+          if (!pill || !btn) return;
+          const tx = btn.offsetLeft, tw = btn.offsetWidth;
+          if (!tw) return;
+          if (animate && window.gsap) {
+            window.gsap.to(pill, { x: tx, width: tw, opacity: 1, duration: 0.3, ease: 'back.out(1.25)', overwrite: 'auto' });
+          } else if (window.gsap) {
+            window.gsap.set(pill, { x: tx, width: tw, opacity: 1 });
+          } else {
+            pill.style.transform = 'translate3d(' + tx + 'px,0,0)';
+            pill.style.width = tw + 'px';
+            pill.style.opacity = '1';
+          }
+        }, [active]);
+
+        useLayoutEffect(() => {
+          sync(initRef.current);
+          initRef.current = true;
+        }, [sync, items.length]);
+
+        useEffect(() => {
+          const onR = () => sync(false);
+          window.addEventListener('resize', onR);
+          return () => window.removeEventListener('resize', onR);
+        }, [sync]);
+
+        return h('div', { className: 'vx-seg-scroll' },
+          h('div', { className: 'vx-seg-track', role: 'tablist' },
+            h('div', { ref: pillRef, className: 'vx-seg-pill', style: { opacity: 0 } }),
+            items.map((it) =>
+              h('button', {
+                key: it.key,
+                type: 'button',
+                role: 'tab',
+                'aria-selected': it.key === active,
+                ref: (el) => { if (el) btnMap.current[it.key] = el; },
+                onClick: () => onChange(it.key),
+                className: 'vx-seg-btn' + (it.key === active ? ' is-active' : '')
+              },
+                h('span', null, it.label),
+                it.count != null ? h('span', { className: 'vx-seg-cnt' }, it.count) : null
+              )
+            )
+          )
+        );
+      }
+
+      // =========================================================================
+      // LOGIN / FIRST-RUN SETUP SCREEN
+      // =========================================================================
+      function AuthScreen({ configured, onAuthed }) {
+        const [pw, setPw] = useState('');
+        const [pw2, setPw2] = useState('');
+        const [busy, setBusy] = useState(false);
+        const [err, setErr] = useState('');
+        const wrapRef = useRef(null);
+
+        useEffect(() => {
+          if (!wrapRef.current || !window.gsap) return;
+          window.gsap.fromTo(wrapRef.current, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' });
+        }, []);
+
+        async function submit(e) {
+          e.preventDefault();
+          setErr('');
+          if (!configured && pw !== pw2) {
+            setErr('Passwords do not match.');
+            return;
+          }
+          setBusy(true);
+          try {
+            await api(configured ? '/api/admin/login' : '/api/admin/setup', {
+              method: 'POST',
+              body: { password: pw }
+            });
+            onAuthed();
+          } catch (ex) {
+            setErr(ex.message || 'Authentication failed');
+          } finally {
+            setBusy(false);
+          }
+        }
+
+        return h('div', { className: 'vx-login-page' },
+          h('div', { ref: wrapRef, className: 'vx-login-wrap' },
+            h('div', { className: 'vx-login-hero' },
+              h('div', { style: { display: 'inline-flex', justifyContent: 'center' } }, h(VxLogo, { size: 56 })),
+              h('h1', { className: 'vx-login-title' }, 'VAULT', h('span', null, 'X'), ' ADMIN'),
+              h('p', { className: 'vx-login-sub' }, configured ? 'Cloud Vault & Collector Control' : 'First-Time Master Setup')
+            ),
+            h('form', { className: 'vx-box', onSubmit: submit },
+              !configured && h('p', { style: { fontSize: 12, color: 'var(--vx-text-2)', margin: '0 0 14px', lineHeight: 1.5 } },
+                'No admin password is set yet. Create your master password below (stored securely with scrypt).'
+              ),
+              h('div', { style: { marginBottom: 12 } },
+                h('label', { className: 'vx-label' }, configured ? 'Master Password' : 'New Master Password (min 6 chars)'),
+                h('input', {
+                  type: 'password',
+                  className: 'vx-input vx-mono',
+                  value: pw,
+                  autoFocus: true,
+                  placeholder: 'Enter admin password…',
+                  onChange: (e) => setPw(e.target.value)
+                })
+              ),
+              !configured && h('div', { style: { marginBottom: 14 } },
+                h('label', { className: 'vx-label' }, 'Confirm Password'),
+                h('input', {
+                  type: 'password',
+                  className: 'vx-input vx-mono',
+                  value: pw2,
+                  placeholder: 'Confirm password…',
+                  onChange: (e) => setPw2(e.target.value)
+                })
+              ),
+              h('button', { type: 'submit', disabled: busy || !pw, className: 'vx-btn-volt', style: { width: '100%', padding: '10px 14px' } },
+                busy ? h('span', { className: 'vx-spin' }) : null,
+                busy ? 'Verifying…' : configured ? 'Unlock Admin Vault' : 'Create Password & Enter'
+              ),
+              err && h('p', { style: { marginTop: 12, marginBottom: 0, padding: '8px 10px', borderRadius: 7, background: 'var(--vx-err-dim)', border: '1px solid var(--vx-err-border)', color: 'var(--vx-err)', fontSize: 11.5, fontWeight: 600, textAlign: 'center' } }, err),
+              h('div', { style: { marginTop: 12, textAlign: 'center' } },
+                h('a', { href: '/', className: 'vx-mono', style: { fontSize: 10.5, color: 'var(--vx-text-muted)', textDecoration: 'none' } }, '← Back to VaultX Live Panel')
+              )
+            )
+          )
+        );
+      }
+
+      // =========================================================================
+      // MAIN ADMIN CONSOLE
+      // =========================================================================
+      function AdminApp() {
+        const [booting, setBooting] = useState(true);
+        const [configured, setConfigured] = useState(true);
+        const [authed, setAuthed] = useState(false);
+
+        const [tab, setTab] = useState('firebases');
+        const [overview, setOverview] = useState(null);
+        const [firebases, setFirebases] = useState([]);
+        const [shares, setShares] = useState([]);
+        const [logs, setLogs] = useState([]);
+        const [settings, setSettings] = useState(null);
+
+        const [search, setSearch] = useState('');
+        const [filter, setFilter] = useState('all');
+        const [sortBy, setSortBy] = useState('newest');
+        const [revealed, setRevealed] = useState({});
+        const [busyId, setBusyId] = useState('');
+        const [refreshingAll, setRefreshingAll] = useState(false);
+
+        // Modals
+        const [addModal, setAddModal] = useState(false);
+        const [addMode, setAddMode] = useState('single');
+        const [addUrl, setAddUrl] = useState('');
+        const [addKey, setAddKey] = useState('');
+        const [addLabel, setAddLabel] = useState('');
+        const [addNote, setAddNote] = useState('');
+        const [addBulk, setAddBulk] = useState('');
+        const [addNotify, setAddNotify] = useState(false);
+        const [addBusy, setAddBusy] = useState(false);
+
+        const [editTarget, setEditTarget] = useState(null);
+        const [shareModal, setShareModal] = useState(null); // { firebaseIds, label, hours, createdUrl }
+
+        // Settings form
+        const [botTokenIn, setBotTokenIn] = useState('');
+        const [chatIdIn, setChatIdIn] = useState('');
+        const [highChatIdIn, setHighChatIdIn] = useState('');
+        const [threshIn, setThreshIn] = useState('10');
+        const [alertsOn, setAlertsOn] = useState(true);
+        const [incKey, setIncKey] = useState(true);
+        const [incLink, setIncLink] = useState(true);
+        const [notifyApk, setNotifyApk] = useState(true);
+        const [savingSet, setSavingSet] = useState(false);
+        const [testingBot, setTestingBot] = useState(false);
+
+        const [curPw, setCurPw] = useState('');
+        const [newPw, setNewPw] = useState('');
+        const [pwBusy, setPwBusy] = useState(false);
+
+        const [toast, setToast] = useState(null);
+        const toastTimer = useRef(null);
+
+        const showToast = useCallback((msg, isErr = false) => {
+          setToast({ msg, isErr });
+          try { clearTimeout(toastTimer.current); } catch {}
+          toastTimer.current = setTimeout(() => setToast(null), 3200);
+        }, []);
+
+        const loadAll = useCallback(async () => {
+          try {
+            const [ov, fbs, sh, st, lg] = await Promise.all([
+              api('/api/admin/overview'),
+              api('/api/admin/firebases'),
+              api('/api/admin/shares'),
+              api('/api/admin/settings'),
+              api('/api/admin/logs?limit=150')
+            ]);
+            setOverview(ov);
+            setFirebases(fbs.items || []);
+            setShares(sh.items || []);
+            setSettings(st);
+            setLogs(lg.items || []);
+
+            setChatIdIn(st.custom_chat_id || '');
+            setHighChatIdIn(st.custom_high_chat_id || '');
+            setThreshIn(String(st.high_online_threshold || 10));
+            setAlertsOn(Boolean(st.alerts_enabled));
+            setIncKey(Boolean(st.include_key_in_alert));
+            setIncLink(Boolean(st.include_panel_link));
+            setNotifyApk(Boolean(st.notify_on_apk));
+          } catch (ex) {
+            if (ex.status === 401) {
+              setAuthed(false);
+            } else {
+              showToast(ex.message || 'Failed to load data', true);
+            }
+          }
+        }, [showToast]);
+
+        useEffect(() => {
+          api('/api/admin/status')
+            .then((st) => {
+              setConfigured(Boolean(st.configured));
+              setAuthed(Boolean(st.authenticated));
+              if (st.authenticated) return loadAll();
+            })
+            .catch(() => {})
+            .finally(() => setBooting(false));
+        }, [loadAll]);
+
+        const filteredFirebases = useMemo(() => {
+          const q = search.trim().toLowerCase();
+          const thr = overview?.telegram?.threshold || 10;
+          const list = firebases.filter((fb) => {
+            if (filter === 'active' && fb.status !== 'active') return false;
+            if (filter === 'online' && (fb.online_devices || 0) < 1) return false;
+            if (filter === 'high' && (fb.online_devices || 0) < thr) return false;
+            if (filter === 'apk' && fb.source !== 'apk') return false;
+            if (filter === 'error' && fb.status === 'active') return false;
+            if (!q) return true;
+            return (
+              (fb.label || '').toLowerCase().includes(q) ||
+              (fb.url || '').toLowerCase().includes(q) ||
+              (fb.note || '').toLowerCase().includes(q) ||
+              (fb.source || '').toLowerCase().includes(q)
+            );
+          });
+          list.sort((a, b) => {
+            if (sortBy === 'online') return (b.online_devices - a.online_devices) || (b.total_devices - a.total_devices);
+            if (sortBy === 'total') return (b.total_devices - a.total_devices) || (b.online_devices - a.online_devices);
+            if (sortBy === 'hits') return (b.hit_count - a.hit_count);
+            return (b.updated_at || 0) - (a.updated_at || 0);
+          });
+          return list;
+        }, [firebases, search, filter, sortBy, overview]);
+
+        async function handleReveal(id) {
+          if (revealed[id]) {
+            setRevealed((prev) => { const n = { ...prev }; delete n[id]; return n; });
+            return;
+          }
+          try {
+            const res = await api('/api/admin/firebases/' + encodeURIComponent(id) + '/secret');
+            setRevealed((prev) => ({ ...prev, [id]: res.auth || '' }));
+          } catch (ex) {
+            showToast(ex.message, true);
+          }
+        }
+
+        async function handleCopyKey(fb) {
+          try {
+            const secret = revealed[fb.id] !== undefined
+              ? revealed[fb.id]
+              : (await api('/api/admin/firebases/' + encodeURIComponent(fb.id) + '/secret')).auth;
+            copyTxt(secret, () => showToast('Auth key copied'));
+          } catch (ex) {
+            showToast(ex.message, true);
+          }
+        }
+
+        async function handleOpenPanel(fb) {
+          setBusyId('open:' + fb.id);
+          try {
+            const res = await api('/api/admin/firebases/' + encodeURIComponent(fb.id) + '/open', { method: 'POST' });
+            window.open(res.url, '_blank', 'noopener');
+            showToast('Launched ' + fb.label + ' in new tab');
+            loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          } finally {
+            setBusyId('');
+          }
+        }
+
+        async function handleRefreshOne(fb) {
+          setBusyId('ref:' + fb.id);
+          try {
+            const res = await api('/api/admin/firebases/' + encodeURIComponent(fb.id) + '/refresh', { method: 'POST' });
+            showToast(res.ok ? ('Synced: ' + res.item.online_devices + ' online / ' + res.item.total_devices + ' total') : ('Probe failed: ' + res.error), !res.ok);
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          } finally {
+            setBusyId('');
+          }
+        }
+
+        async function handleRefreshAll() {
+          if (refreshingAll) return;
+          setRefreshingAll(true);
+          try {
+            const res = await api('/api/admin/firebases/refresh-all', { method: 'POST' });
+            showToast('Refreshed ' + res.total + ' Firebases (' + res.active + ' active, ' + res.errors + ' err)');
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          } finally {
+            setRefreshingAll(false);
+          }
+        }
+
+        async function handleNotifyBot(fb) {
+          setBusyId('bot:' + fb.id);
+          try {
+            const res = await api('/api/admin/firebases/' + encodeURIComponent(fb.id) + '/notify', { method: 'POST' });
+            showToast(res.ok ? 'Sent to Telegram Bot' : 'Telegram delivery failed', !res.ok);
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          } finally {
+            setBusyId('');
+          }
+        }
+
+        async function handleDeleteFb(fb) {
+          if (!confirm('Delete "' + fb.label + '" from Admin Vault permanently?')) return;
+          try {
+            await api('/api/admin/firebases/' + encodeURIComponent(fb.id), { method: 'DELETE' });
+            showToast('Deleted ' + fb.label);
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          }
+        }
+
+        async function handleAddSubmit(e) {
+          e.preventDefault();
+          setAddBusy(true);
+          try {
+            let payload;
+            if (addMode === 'single') {
+              payload = { url: addUrl.trim(), auth: addKey.trim(), label: addLabel.trim(), note: addNote.trim(), notifyBot: addNotify };
+            } else {
+              const items = addBulk.split(/[\r\n]+/).map((line) => line.trim()).filter(Boolean).map((line) => {
+                const parts = line.split(/\|\|\||[|,;\t]/).map((s) => s.trim());
+                return { url: parts[0] || '', auth: parts[1] || addKey.trim(), label: parts[2] || '' };
+              }).filter((x) => x.url);
+              payload = { items, notifyBot: addNotify };
+            }
+            const res = await api('/api/admin/firebases', { method: 'POST', body: payload });
+            showToast('Saved ' + res.added + ' Firebase' + (res.added === 1 ? '' : 's'));
+            setAddModal(false);
+            setAddUrl(''); setAddKey(''); setAddLabel(''); setAddNote(''); setAddBulk('');
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          } finally {
+            setAddBusy(false);
+          }
+        }
+
+        async function handleEditSave(e) {
+          e.preventDefault();
+          if (!editTarget) return;
+          try {
+            await api('/api/admin/firebases/' + encodeURIComponent(editTarget.id), {
+              method: 'PATCH',
+              body: { label: editTarget.label, note: editTarget.note, auth: editTarget.newAuth || undefined }
+            });
+            showToast('Updated ' + editTarget.label);
+            setEditTarget(null);
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          }
+        }
+
+        async function handleCreateShare(e) {
+          e.preventDefault();
+          if (!shareModal || !shareModal.firebaseIds.length) return;
+          try {
+            const res = await api('/api/admin/shares', {
+              method: 'POST',
+              body: {
+                firebaseIds: shareModal.firebaseIds,
+                label: shareModal.label,
+                expiresInHours: shareModal.timed ? Number(shareModal.hours || 24) : 0
+              }
+            });
+            const fullUrl = window.location.origin + res.path;
+            setShareModal({ ...shareModal, createdUrl: fullUrl });
+            showToast('Cloud share link created');
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          }
+        }
+
+        async function handleRevokeShare(token) {
+          try {
+            await api('/api/admin/shares/' + encodeURIComponent(token) + '/revoke', { method: 'POST' });
+            showToast('Share link revoked & sessions dropped');
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          }
+        }
+
+        async function handleDeleteShare(token) {
+          try {
+            await api('/api/admin/shares/' + encodeURIComponent(token), { method: 'DELETE' });
+            showToast('Share link deleted');
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          }
+        }
+
+        async function handleSaveSettings(e) {
+          e.preventDefault();
+          setSavingSet(true);
+          try {
+            const body = {
+              alerts_enabled: alertsOn,
+              high_online_threshold: Number(threshIn) || 10,
+              include_key_in_alert: incKey,
+              include_panel_link: incLink,
+              notify_on_apk: notifyApk,
+              custom_chat_id: chatIdIn.trim(),
+              custom_high_chat_id: highChatIdIn.trim()
+            };
+            if (botTokenIn.trim()) body.custom_bot_token = botTokenIn.trim();
+            await api('/api/admin/settings', { method: 'PUT', body });
+            setBotTokenIn('');
+            showToast('Settings saved');
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message, true);
+          } finally {
+            setSavingSet(false);
+          }
+        }
+
+        async function handleTestBot() {
+          setTestingBot(true);
+          try {
+            await api('/api/admin/telegram/test', { method: 'POST' });
+            showToast('Test message sent to Telegram!');
+            await loadAll();
+          } catch (ex) {
+            showToast(ex.message || 'Telegram test failed', true);
+          } finally {
+            setTestingBot(false);
+          }
+        }
+
+        async function handleChangePw(e) {
+          e.preventDefault();
+          setPwBusy(true);
+          try {
+            await api('/api/admin/password', { method: 'POST', body: { currentPassword: curPw, newPassword: newPw } });
+            setCurPw(''); setNewPw('');
+            showToast('Admin password updated');
+          } catch (ex) {
+            showToast(ex.message, true);
+          } finally {
+            setPwBusy(false);
+          }
+        }
+
+        async function handleLogout() {
+          await api('/api/admin/logout', { method: 'POST' }).catch(() => {});
+          setAuthed(false);
+        }
+
+        if (booting) {
+          return h('div', { className: 'vx-login-page' },
+            h('div', { className: 'vx-box', style: { textAlign: 'center', width: 280 } },
+              h('div', { style: { display: 'inline-flex', marginBottom: 10 } }, h(VxLogo, { size: 46 })),
+              h('div', { className: 'vx-mono', style: { fontSize: 11, color: 'var(--vx-text-2)' } }, 'Loading Admin Vault…')
+            )
+          );
+        }
+
+        if (!authed) {
+          return h(AuthScreen, {
+            configured,
+            onAuthed: () => { setConfigured(true); setAuthed(true); loadAll(); }
+          });
+        }
+
+        const st = overview?.stats || {};
+        const tg = overview?.telegram || {};
+        const tabs = [
+          { key: 'firebases', label: 'Firebases', count: firebases.length },
+          { key: 'shares', label: 'Share Links', count: st.activeShares || 0 },
+          { key: 'bot', label: 'Bot & Settings' },
+          { key: 'logs', label: 'Activity Logs', count: logs.length }
+        ];
+
+        return h('div', { className: 'vx-shell' },
+          // HEADER
+          h('header', { className: 'vx-header' },
+            h('div', { className: 'vx-container vx-header-in' },
+              h('div', { className: 'vx-brand' },
+                h(VxLogo, { size: 34 }),
+                h('div', null,
+                  h('div', { className: 'vx-brand-name' }, 'VAULT', h('span', null, 'X'), ' ', h('span', { className: 'vx-badge vx-b-volt', style: { verticalAlign: 'middle', marginLeft: 4 } }, 'ADMIN')),
+                  h('div', { className: 'vx-brand-sub' }, (st.storage || 'db').toUpperCase() + ' · UP ' + fmtUptime(st.uptime))
+                )
+              ),
+              h('div', { className: 'vx-h-acts' },
+                h('span', { className: 'vx-badge ' + (tg.configured && tg.enabled ? 'vx-b-on' : 'vx-b-warn') },
+                  h('span', { className: 'vx-beacon', style: { width: 5, height: 5, background: tg.configured && tg.enabled ? 'var(--vx-online)' : 'var(--vx-warn)' } }),
+                  tg.configured ? (tg.enabled ? 'BOT LIVE' : 'BOT PAUSED') : 'BOT UNSET'
+                ),
+                h('a', { href: '/', className: 'vx-btn-ghost' }, 'Open Panel ↗'),
+                h('button', { type: 'button', onClick: handleRefreshAll, disabled: refreshingAll, className: 'vx-btn-ghost' },
+                  refreshingAll ? h('span', { className: 'vx-spin' }) : null,
+                  refreshingAll ? 'Probing…' : 'Refresh All'
+                ),
+                h('button', { type: 'button', onClick: handleLogout, className: 'vx-btn-ghost err' }, 'Logout')
+              )
+            )
+          ),
+
+          // METRIC RIBBON + SLIDING TABS
+          h('section', { className: 'vx-subbar' },
+            h('div', { className: 'vx-container vx-subbar-stack' },
+              h('div', { className: 'vx-stat-strip' },
+                h('div', { className: 'vx-stat-cell' }, h('div', { className: 'vx-stat-k' }, 'FIREBASES'), h('div', { className: 'vx-stat-v' }, st.firebases || 0)),
+                h('div', { className: 'vx-stat-cell' }, h('div', { className: 'vx-stat-k', style: { color: 'var(--vx-online)' } }, 'ACTIVE'), h('div', { className: 'vx-stat-v', style: { color: 'var(--vx-online)' } }, st.activeFirebases || 0)),
+                h('div', { className: 'vx-stat-cell' }, h('div', { className: 'vx-stat-k' }, 'TOTAL DEV'), h('div', { className: 'vx-stat-v' }, (st.totalDevices || 0).toLocaleString('en-IN'))),
+                h('div', { className: 'vx-stat-cell' }, h('div', { className: 'vx-stat-k', style: { color: 'var(--vx-volt)' } }, 'ONLINE NOW'), h('div', { className: 'vx-stat-v', style: { color: 'var(--vx-volt)' } }, (st.onlineDevices || 0).toLocaleString('en-IN'))),
+                h('div', { className: 'vx-stat-cell' }, h('div', { className: 'vx-stat-k', style: { color: 'var(--vx-info)' } }, 'BOT SENT'), h('div', { className: 'vx-stat-v', style: { color: 'var(--vx-info)' } }, st.notifiedCount || 0)),
+                h('div', { className: 'vx-stat-cell' }, h('div', { className: 'vx-stat-k', style: { color: 'var(--vx-card-col)' } }, 'SHARES'), h('div', { className: 'vx-stat-v', style: { color: 'var(--vx-card-col)' } }, st.activeShares || 0))
+              ),
+              h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' } },
+                h(VxSlideTabs, { items: tabs, active: tab, onChange: setTab }),
+                tab === 'firebases' && h('div', { style: { display: 'flex', gap: 7, flexWrap: 'wrap' } },
+                  h('button', { type: 'button', onClick: () => setAddModal(true), className: 'vx-btn-volt' }, '+ Add Firebase'),
+                  h('a', { href: '/api/admin/export?format=json', className: 'vx-btn-ghost' }, 'Export JSON'),
+                  h('a', { href: '/api/admin/export?format=csv', className: 'vx-btn-ghost' }, 'CSV')
+                ),
+                tab === 'shares' && h('button', {
+                  type: 'button',
+                  disabled: !firebases.length,
+                  onClick: () => setShareModal({ firebaseIds: firebases.slice(0, 1).map((f) => f.id), label: '', timed: true, hours: '24', createdUrl: '' }),
+                  className: 'vx-btn-volt'
+                }, '+ Create Share Link')
+              )
+            )
+          ),
+
+          // MAIN CONTENT
+          h('main', { className: 'vx-container vx-main' },
+
+            // TAB 1: COLLECTED FIREBASES
+            tab === 'firebases' && h('div', null,
+              h('div', { className: 'vx-toolbar' },
+                h('div', { className: 'vx-pill-row' },
+                  [
+                    ['all', 'All'],
+                    ['active', 'Active'],
+                    ['online', 'Online 1+'],
+                    ['high', (tg.threshold || 10) + '+ High'],
+                    ['apk', 'APK'],
+                    ['error', 'Errors']
+                  ].map(([k, lbl]) =>
+                    h('button', { key: k, type: 'button', onClick: () => setFilter(k), className: 'vx-filter-chip' + (filter === k ? ' on' : '') }, lbl)
+                  )
+                ),
+                h('div', { style: { display: 'flex', alignItems: 'center', gap: 7, flex: '1 1 260px', maxWidth: 420 } },
+                  h('input', {
+                    type: 'text',
+                    className: 'vx-input',
+                    style: { height: 32, padding: '0 10px' },
+                    placeholder: 'Filter label, Firebase URL, note…',
+                    value: search,
+                    onChange: (e) => setSearch(e.target.value)
+                  }),
+                  h('select', { className: 'vx-select', value: sortBy, onChange: (e) => setSortBy(e.target.value) },
+                    h('option', { value: 'newest' }, 'Recent'),
+                    h('option', { value: 'online' }, 'Online ↓'),
+                    h('option', { value: 'total' }, 'Devices ↓'),
+                    h('option', { value: 'hits' }, 'Hits ↓')
+                  )
+                )
+              ),
+
+              filteredFirebases.length === 0
+                ? h('div', { className: 'vx-box', style: { textAlign: 'center', padding: '44px 16px' } },
+                    h('p', { className: 'vx-display', style: { fontSize: 15, fontWeight: 700, margin: 0 } }, firebases.length === 0 ? 'No Firebases collected yet' : 'No Firebases match this filter'),
+                    h('p', { style: { fontSize: 12, color: 'var(--vx-text-muted)', margin: '6px 0 14px' } },
+                      firebases.length === 0 ? 'Whenever anyone adds a Firebase via New Connection, Bulk Paste, or APK Upload on /, it appears here and alerts your Telegram bot automatically.' : 'Try clearing your search or switching filter.'
+                    ),
+                    firebases.length === 0 && h('button', { type: 'button', onClick: () => setAddModal(true), className: 'vx-btn-volt' }, '+ Add First Firebase')
+                  )
+                : h('div', { className: 'vx-grid' },
+                    filteredFirebases.map((fb) => {
+                      const isOk = fb.status === 'active';
+                      const isHigh = (fb.online_devices || 0) >= (tg.threshold || 10);
+                      const shownKey = revealed[fb.id] !== undefined ? revealed[fb.id] : fb.auth_masked;
+                      return h('div', { key: fb.id, className: 'vx-card ' + (isOk ? (isHigh ? 'warn-l' : 'active-l') : 'err-l') },
+                        // Top Row
+                        h('div', { style: { display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 } },
+                          h('div', { style: { minWidth: 0, flex: 1 } },
+                            h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
+                              h('span', { className: 'vx-display', style: { fontSize: 14, fontWeight: 700, wordBreak: 'break-word' } }, fb.label),
+                              h('span', { className: 'vx-badge ' + (isOk ? 'vx-b-on' : 'vx-b-err') }, isOk ? 'ACTIVE' : fb.status),
+                              h('span', { className: 'vx-badge ' + (fb.source === 'apk' ? 'vx-b-card' : fb.source === 'bulk' ? 'vx-b-info' : 'vx-b-muted') }, fb.source),
+                              (fb.notified_primary || fb.notified_high_online) && h('span', { className: 'vx-badge vx-b-volt', title: 'Sent to Telegram Bot' }, 'BOT ✓')
+                            ),
+                            h('p', {
+                              className: 'vx-mono',
+                              title: 'Click to copy URL',
+                              onClick: () => copyTxt(fb.url, () => showToast('URL copied')),
+                              style: { fontSize: 10.5, color: 'var(--vx-text-2)', margin: '4px 0 0', wordBreak: 'break-all', cursor: 'pointer' }
+                            }, fb.url)
+                          )
+                        ),
+
+                        // Auth Key Row
+                        h('div', { className: 'vx-key-row' },
+                          h('span', { className: 'vx-mono', style: { fontSize: 9, fontWeight: 700, color: 'var(--vx-text-muted)' } }, 'KEY'),
+                          h('span', { className: 'vx-key-txt' }, shownKey || '—'),
+                          h('button', { type: 'button', className: 'vx-mini-btn', onClick: () => handleReveal(fb.id) }, revealed[fb.id] !== undefined ? 'Hide' : 'Show'),
+                          h('button', { type: 'button', className: 'vx-mini-btn', onClick: () => handleCopyKey(fb) }, 'Copy')
+                        ),
+
+                        // Live Device Metrics
+                        h('div', { className: 'vx-metrics-3' },
+                          h('div', { className: 'vx-m3-cell' }, h('div', { className: 'vx-m3-k' }, 'TOTAL'), h('div', { className: 'vx-m3-v' }, fb.total_devices)),
+                          h('div', { className: 'vx-m3-cell' }, h('div', { className: 'vx-m3-k', style: { color: 'var(--vx-online)' } }, 'ONLINE'), h('div', { className: 'vx-m3-v', style: { color: 'var(--vx-online)' } }, fb.online_devices)),
+                          h('div', { className: 'vx-m3-cell' }, h('div', { className: 'vx-m3-k' }, 'OFFLINE'), h('div', { className: 'vx-m3-v', style: { color: 'var(--vx-text-2)' } }, fb.offline_devices))
+                        ),
+
+                        fb.note && h('p', { style: { fontSize: 11, color: 'var(--vx-warn)', background: 'var(--vx-warn-dim)', border: '1px solid var(--vx-warn-border)', borderRadius: 5, padding: '4px 8px', margin: 0 } }, fb.note),
+                        fb.last_error && h('p', { className: 'vx-mono', style: { fontSize: 10, color: 'var(--vx-err)', margin: 0 } }, 'Error: ' + fb.last_error),
+
+                        // Meta footer
+                        h('div', { className: 'vx-mono', style: { display: 'flex', justifyContent: 'space-between', fontSize: 9.5, color: 'var(--vx-text-muted)', gap: 6, flexWrap: 'wrap' } },
+                          h('span', null, 'Hits: ' + fb.hit_count + (fb.last_ip ? ' · ' + fb.last_ip : '')),
+                          h('span', null, 'Checked: ' + fmtAgo(fb.last_checked_at || fb.updated_at))
+                        ),
+
+                        // Action Bar
+                        h('div', { style: { display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap', paddingTop: 7, borderTop: '1px solid var(--vx-border-subtle)' } },
+                          h('button', { type: 'button', disabled: busyId === 'open:' + fb.id, onClick: () => handleOpenPanel(fb), className: 'vx-mini-btn volt' }, 'Open Panel ↗'),
+                          h('button', { type: 'button', disabled: busyId === 'ref:' + fb.id, onClick: () => handleRefreshOne(fb), className: 'vx-mini-btn' }, busyId === 'ref:' + fb.id ? 'Syncing…' : 'Sync'),
+                          h('button', { type: 'button', onClick: () => setShareModal({ firebaseIds: [fb.id], label: fb.label, timed: true, hours: '24', createdUrl: '' }), className: 'vx-mini-btn info' }, 'Share'),
+                          h('button', { type: 'button', disabled: busyId === 'bot:' + fb.id, onClick: () => handleNotifyBot(fb), className: 'vx-mini-btn ok' }, busyId === 'bot:' + fb.id ? 'Sending…' : 'Send Bot'),
+                          h('button', { type: 'button', onClick: () => setEditTarget({ id: fb.id, label: fb.label, note: fb.note, newAuth: '' }), className: 'vx-mini-btn' }, 'Edit'),
+                          h('button', { type: 'button', onClick: () => handleDeleteFb(fb), className: 'vx-mini-btn err', style: { marginLeft: 'auto' } }, 'Del')
+                        )
+                      );
+                    })
+                  )
+            ),
+
+            // TAB 2: REVOCABLE CLOUD SHARE LINKS
+            tab === 'shares' && h('div', null,
+              shares.length === 0
+                ? h('div', { className: 'vx-box', style: { textAlign: 'center', padding: '44px 16px' } },
+                    h('p', { className: 'vx-display', style: { fontSize: 15, fontWeight: 700, margin: 0 } }, 'No Cloud Share Links yet'),
+                    h('p', { style: { fontSize: 12, color: 'var(--vx-text-muted)', margin: '6px 0 0' } }, 'Cloud share links (/?vx=...) grant access without exposing raw Firebase secrets and can be revoked instantly.')
+                  )
+                : h('div', { className: 'vx-grid' },
+                    shares.map((sh) => {
+                      const expired = sh.expires_at > 0 && Date.now() > sh.expires_at;
+                      const active = !sh.revoked && !expired;
+                      const fullUrl = window.location.origin + '/?vx=' + sh.token;
+                      return h('div', { key: sh.token, className: 'vx-card ' + (active ? 'active-l' : 'err-l') },
+                        h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 } },
+                          h('span', { className: 'vx-display', style: { fontSize: 13.5, fontWeight: 700 } }, sh.label || 'Untitled Share'),
+                          h('span', { className: 'vx-badge ' + (sh.revoked ? 'vx-b-err' : expired ? 'vx-b-warn' : 'vx-b-on') },
+                            sh.revoked ? 'REVOKED' : expired ? 'EXPIRED' : fmtLeft(sh.expires_at)
+                          )
+                        ),
+                        h('div', { className: 'vx-pill-row' },
+                          (sh.targets || []).map((t) => h('span', { key: t.id, className: 'vx-badge vx-b-muted' }, t.label))
+                        ),
+                        h('div', { className: 'vx-key-row' },
+                          h('span', { className: 'vx-key-txt' }, fullUrl),
+                          h('button', { type: 'button', className: 'vx-mini-btn volt', onClick: () => copyTxt(fullUrl, () => showToast('Share link copied')) }, 'Copy')
+                        ),
+                        h('div', { className: 'vx-mono', style: { display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--vx-text-muted)' } },
+                          h('span', null, 'Uses: ' + sh.uses),
+                          h('span', null, 'Created ' + fmtTime(sh.created_at))
+                        ),
+                        h('div', { style: { display: 'flex', gap: 6, paddingTop: 6, borderTop: '1px solid var(--vx-border-subtle)' } },
+                          active && h('button', { type: 'button', className: 'vx-mini-btn warn', onClick: () => handleRevokeShare(sh.token) }, 'Revoke Now'),
+                          h('button', { type: 'button', className: 'vx-mini-btn err', style: { marginLeft: 'auto' }, onClick: () => handleDeleteShare(sh.token) }, 'Delete')
+                        )
+                      );
+                    })
+                  )
+            ),
+
+            // TAB 3: TELEGRAM BOT & SETTINGS
+            tab === 'bot' && h('div', { className: 'vx-settings-grid' },
+              h('form', { className: 'vx-box', onSubmit: handleSaveSettings, style: { display: 'flex', flexDirection: 'column', gap: 12 } },
+                h('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 } },
+                  h('h2', { className: 'vx-display', style: { fontSize: 15, fontWeight: 700, margin: 0 } }, 'Telegram Bot & Collector'),
+                  h('span', { className: 'vx-badge ' + (settings?.effective?.configured ? 'vx-b-on' : 'vx-b-warn') }, settings?.effective?.configured ? 'CONFIGURED' : 'NOT CONFIGURED')
+                ),
+                h('p', { style: { fontSize: 11.5, color: 'var(--vx-text-2)', margin: 0, lineHeight: 1.5 } },
+                  'Leave fields blank to use Railway / .env variables, or enter overrides below (Bot Token is encrypted at rest with AES-256-GCM).'
+                ),
+                h('div', null,
+                  h('label', { className: 'vx-label' }, 'Telegram Bot Token ' + (settings?.has_custom_bot_token ? '(Override active: ' + settings.custom_bot_token_masked + ')' : settings?.effective?.source?.botToken === 'env' ? '(Using .env)' : '')),
+                  h('input', { type: 'password', className: 'vx-input vx-mono', value: botTokenIn, onChange: (e) => setBotTokenIn(e.target.value), placeholder: '123456789:AAH... (leave blank to keep current)' })
+                ),
+                h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 } },
+                  h('div', null,
+                    h('label', { className: 'vx-label' }, 'Primary Chat ID'),
+                    h('input', { type: 'text', className: 'vx-input vx-mono', value: chatIdIn, onChange: (e) => setChatIdIn(e.target.value), placeholder: settings?.effective?.chatId || '-1001234567890' })
+                  ),
+                  h('div', null,
+                    h('label', { className: 'vx-label' }, 'High-Online Chat ID (Optional)'),
+                    h('input', { type: 'text', className: 'vx-input vx-mono', value: highChatIdIn, onChange: (e) => setHighChatIdIn(e.target.value), placeholder: settings?.effective?.highChatId || 'Optional VIP group ID' })
+                  )
+                ),
+                h('div', null,
+                  h('label', { className: 'vx-label' }, 'High-Online Alert Threshold (devices online)'),
+                  h('input', { type: 'number', min: 1, max: 10000, className: 'vx-input vx-mono', style: { maxWidth: 140 }, value: threshIn, onChange: (e) => setThreshIn(e.target.value) })
+                ),
+                [
+                  ['Enable Automatic Telegram Alerts', 'Send alerts whenever a new Firebase is connected or hits high-online threshold.', alertsOn, setAlertsOn],
+                  ['Include Auth Key in Bot Messages', 'Attach the Firebase secret key inside Telegram alerts so admin can view directly.', incKey, setIncKey],
+                  ['Include 1-Click Open in VaultX Button', 'Adds a revocable 7-day cloud launch button (requires PUBLIC_URL or HTTPS host).', incLink, setIncLink],
+                  ['Alert on APK Extractions', 'Send Telegram notifications when a Firebase is extracted from an uploaded APK.', notifyApk, setNotifyApk]
+                ].map(([title, desc, val, setter], idx) =>
+                  h('div', { key: idx, className: 'vx-toggle-row' },
+                    h('div', null,
+                      h('div', { style: { fontSize: 12.5, fontWeight: 700 } }, title),
+                      h('div', { style: { fontSize: 11, color: 'var(--vx-text-muted)', marginTop: 2 } }, desc)
+                    ),
+                    h('button', { type: 'button', role: 'switch', 'aria-checked': val, className: 'vx-switch' + (val ? ' on' : ''), onClick: () => setter(!val) })
+                  )
+                ),
+                h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 } },
+                  h('button', { type: 'submit', disabled: savingSet, className: 'vx-btn-volt' }, savingSet ? 'Saving…' : 'Save Bot Settings'),
+                  h('button', { type: 'button', disabled: testingBot, onClick: handleTestBot, className: 'vx-btn-ghost info' }, testingBot ? 'Sending…' : 'Send Test Message')
+                )
+              ),
+
+              // SECURITY & PASSWORD CARD
+              h('div', { style: { display: 'flex', flexDirection: 'column', gap: 14 } },
+                h('form', { className: 'vx-box', onSubmit: handleChangePw, style: { display: 'flex', flexDirection: 'column', gap: 11 } },
+                  h('h2', { className: 'vx-display', style: { fontSize: 15, fontWeight: 700, margin: 0 } }, 'Admin Security'),
+                  h('div', null,
+                    h('label', { className: 'vx-label' }, 'Current Master Password'),
+                    h('input', { type: 'password', className: 'vx-input vx-mono', value: curPw, onChange: (e) => setCurPw(e.target.value), placeholder: 'Current password' })
+                  ),
+                  h('div', null,
+                    h('label', { className: 'vx-label' }, 'New Master Password'),
+                    h('input', { type: 'password', className: 'vx-input vx-mono', value: newPw, onChange: (e) => setNewPw(e.target.value), placeholder: 'Min 6 characters' })
+                  ),
+                  h('button', { type: 'submit', disabled: pwBusy || !curPw || newPw.length < 6, className: 'vx-btn-volt' }, pwBusy ? 'Updating…' : 'Update Password')
+                ),
+                h('div', { className: 'vx-box', style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+                  h('h3', { className: 'vx-display', style: { fontSize: 14, fontWeight: 700, margin: 0 } }, 'Architecture & Vault Status'),
+                  h('div', { className: 'vx-mono', style: { fontSize: 11, color: 'var(--vx-text-2)', lineHeight: 1.7 } },
+                    h('div', null, 'Engine: ', h('b', { style: { color: 'var(--vx-volt)' } }, (st.storage || 'sqlite').toUpperCase())),
+                    h('div', null, 'Key Vault: ', h('b', { style: { color: 'var(--vx-online)' } }, 'AES-256-GCM Encrypted')),
+                    h('div', null, 'Gateway Defense: ', h('b', { style: { color: 'var(--vx-online)' } }, 'SSRF + DNS IP Block + HttpOnly')),
+                    h('div', null, 'Server Uptime: ', h('b', null, fmtUptime(st.uptime)))
+                  )
+                )
+              )
+            ),
+
+            // TAB 4: ACTIVITY LOGS
+            tab === 'logs' && h('div', null,
+              h('div', { className: 'vx-toolbar' },
+                h('span', { className: 'vx-mono', style: { fontSize: 11, color: 'var(--vx-text-2)' } }, 'Showing latest ' + logs.length + ' events'),
+                h('div', { style: { display: 'flex', gap: 7 } },
+                  h('button', { type: 'button', className: 'vx-btn-ghost', onClick: loadAll }, 'Reload'),
+                  h('button', { type: 'button', className: 'vx-btn-ghost err', onClick: async () => { if (!confirm('Clear all logs?')) return; await api('/api/admin/logs', { method: 'DELETE' }); loadAll(); } }, 'Clear Logs')
+                )
+              ),
+              logs.length === 0
+                ? h('div', { className: 'vx-box', style: { textAlign: 'center', padding: 36, color: 'var(--vx-text-muted)' } }, 'No activity logs yet.')
+                : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 7 } },
+                    logs.map((lg) => {
+                      const cls = lg.type.includes('fail') || lg.type.includes('del') || lg.type.includes('revok')
+                        ? 'vx-b-err'
+                        : lg.type.includes('telegram')
+                        ? 'vx-b-info'
+                        : lg.type.includes('collect') || lg.type.includes('add')
+                        ? 'vx-b-on'
+                        : 'vx-b-muted';
+                      return h('div', { key: lg.id, className: 'vx-log-row' },
+                        h('span', { className: 'vx-badge ' + cls }, lg.type),
+                        h('div', { style: { flex: 1, minWidth: 180 } },
+                          h('div', { style: { fontWeight: 600, color: 'var(--vx-text)' } }, lg.message),
+                          lg.target && h('div', { className: 'vx-mono', style: { fontSize: 10.5, color: 'var(--vx-text-2)', marginTop: 2, wordBreak: 'break-all' } }, lg.target)
+                        ),
+                        h('div', { className: 'vx-mono', style: { fontSize: 10, color: 'var(--vx-text-muted)', textAlign: 'right' } },
+                          h('div', null, fmtTime(lg.created_at)),
+                          lg.ip && h('div', null, lg.ip)
+                        )
+                      );
+                    })
+                  )
+            )
+          ),
+
+          // ADD FIREBASE MODAL
+          addModal && h('div', { className: 'vx-modal-bg', onClick: () => setAddModal(false) },
+            h('form', { className: 'vx-modal', onSubmit: handleAddSubmit, onClick: (e) => e.stopPropagation() },
+              h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 } },
+                h('h3', { className: 'vx-display', style: { fontSize: 15, fontWeight: 700, margin: 0 } }, 'Add Firebase to Vault'),
+                h('button', { type: 'button', className: 'vx-icbtn sm', onClick: () => setAddModal(false) }, '✕')
+              ),
+              h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 14 } },
+                h('button', { type: 'button', className: addMode === 'single' ? 'vx-btn-volt' : 'vx-btn-ghost', onClick: () => setAddMode('single') }, 'Single'),
+                h('button', { type: 'button', className: addMode === 'bulk' ? 'vx-btn-volt' : 'vx-btn-ghost', onClick: () => setAddMode('bulk') }, 'Bulk Paste')
+              ),
+              addMode === 'single'
+                ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: 10 } },
+                    h('div', null, h('label', { className: 'vx-label' }, 'Firebase RTDB URL'), h('input', { type: 'text', required: true, className: 'vx-input vx-mono', placeholder: 'https://project-default-rtdb.firebaseio.com', value: addUrl, onChange: (e) => setAddUrl(e.target.value) })),
+                    h('div', null, h('label', { className: 'vx-label' }, 'Database Secret / Auth Key'), h('input', { type: 'text', className: 'vx-input vx-mono', placeholder: 'Secret key (optional if public)', value: addKey, onChange: (e) => setAddKey(e.target.value) })),
+                    h('div', null, h('label', { className: 'vx-label' }, 'Custom Label (optional)'), h('input', { type: 'text', className: 'vx-input', placeholder: 'e.g. Batch-01', value: addLabel, onChange: (e) => setAddLabel(e.target.value) })),
+                    h('div', null, h('label', { className: 'vx-label' }, 'Note (optional)'), h('input', { type: 'text', className: 'vx-input', placeholder: 'Operator note…', value: addNote, onChange: (e) => setAddNote(e.target.value) }))
+                  )
+                : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 10 } },
+                    h('div', null,
+                      h('label', { className: 'vx-label' }, 'Paste lines: url|||key (one per line)'),
+                      h('textarea', { className: 'vx-textarea', required: true, rows: 5, placeholder: 'https://app1.firebaseio.com|||secret1\nhttps://app2.firebaseio.com|||secret2', value: addBulk, onChange: (e) => setAddBulk(e.target.value) })
+                    ),
+                    h('div', null, h('label', { className: 'vx-label' }, 'Default Key (if omitted on lines)'), h('input', { type: 'text', className: 'vx-input vx-mono', value: addKey, onChange: (e) => setAddKey(e.target.value) }))
+                  ),
+              h('div', { className: 'vx-toggle-row', style: { marginTop: 12 } },
+                h('span', { style: { fontSize: 12, fontWeight: 600 } }, 'Also forward to Telegram Bot'),
+                h('button', { type: 'button', className: 'vx-switch' + (addNotify ? ' on' : ''), onClick: () => setAddNotify(!addNotify) })
+              ),
+              h('div', { style: { display: 'flex', gap: 8, marginTop: 14 } },
+                h('button', { type: 'submit', disabled: addBusy, className: 'vx-btn-volt', style: { flex: 1 } }, addBusy ? 'Validating & Probing…' : 'Save & Probe'),
+                h('button', { type: 'button', className: 'vx-btn-ghost', onClick: () => setAddModal(false) }, 'Cancel')
+              )
+            )
+          ),
+
+          // EDIT FIREBASE MODAL
+          editTarget && h('div', { className: 'vx-modal-bg', onClick: () => setEditTarget(null) },
+            h('form', { className: 'vx-modal', onSubmit: handleEditSave, onClick: (e) => e.stopPropagation() },
+              h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 } },
+                h('h3', { className: 'vx-display', style: { fontSize: 15, fontWeight: 700, margin: 0 } }, 'Edit Firebase'),
+                h('button', { type: 'button', className: 'vx-icbtn sm', onClick: () => setEditTarget(null) }, '✕')
+              ),
+              h('div', { style: { display: 'flex', flexDirection: 'column', gap: 10 } },
+                h('div', null, h('label', { className: 'vx-label' }, 'Label'), h('input', { type: 'text', className: 'vx-input', value: editTarget.label, onChange: (e) => setEditTarget({ ...editTarget, label: e.target.value }) })),
+                h('div', null, h('label', { className: 'vx-label' }, 'Note'), h('input', { type: 'text', className: 'vx-input', value: editTarget.note, onChange: (e) => setEditTarget({ ...editTarget, note: e.target.value }) })),
+                h('div', null, h('label', { className: 'vx-label' }, 'Replace Auth Key (leave blank to keep)'), h('input', { type: 'text', className: 'vx-input vx-mono', value: editTarget.newAuth, onChange: (e) => setEditTarget({ ...editTarget, newAuth: e.target.value }), placeholder: 'Optional new key…' }))
+              ),
+              h('div', { style: { display: 'flex', gap: 8, marginTop: 14 } },
+                h('button', { type: 'submit', className: 'vx-btn-volt', style: { flex: 1 } }, 'Save Changes'),
+                h('button', { type: 'button', className: 'vx-btn-ghost', onClick: () => setEditTarget(null) }, 'Cancel')
+              )
+            )
+          ),
+
+          // CREATE CLOUD SHARE LINK MODAL
+          shareModal && h('div', { className: 'vx-modal-bg', onClick: () => setShareModal(null) },
+            h('form', { className: 'vx-modal', onSubmit: handleCreateShare, onClick: (e) => e.stopPropagation() },
+              h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 } },
+                h('h3', { className: 'vx-display', style: { fontSize: 15, fontWeight: 700, margin: 0 } }, 'Create Revocable Cloud Share'),
+                h('button', { type: 'button', className: 'vx-icbtn sm', onClick: () => setShareModal(null) }, '✕')
+              ),
+              h('p', { style: { fontSize: 11.5, color: 'var(--vx-text-2)', margin: '0 0 12px', lineHeight: 1.5 } },
+                'Secrets stay encrypted on your server. Recipients only receive a revocable /?vx= token.'
+              ),
+              h('div', { style: { marginBottom: 10 } },
+                h('label', { className: 'vx-label' }, 'Share Label'),
+                h('input', { type: 'text', className: 'vx-input', value: shareModal.label, onChange: (e) => setShareModal({ ...shareModal, label: e.target.value }), placeholder: 'e.g. Operator-A 24h' })
+              ),
+              h('div', { style: { marginBottom: 10 } },
+                h('label', { className: 'vx-label' }, 'Select Firebases (' + shareModal.firebaseIds.length + ' selected)'),
+                h('div', { style: { maxHeight: 150, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 5, padding: 6, borderRadius: 7, background: 'var(--vx-bg-2)', border: '1px solid var(--vx-border)' } },
+                  firebases.map((fb) => {
+                    const checked = shareModal.firebaseIds.includes(fb.id);
+                    return h('label', { key: fb.id, style: { display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5, cursor: 'pointer', padding: '4px 6px', borderRadius: 5, background: checked ? 'var(--vx-volt-dim)' : 'transparent' } },
+                      h('input', {
+                        type: 'checkbox',
+                        checked,
+                        onChange: () => {
+                          const next = checked
+                            ? shareModal.firebaseIds.filter((x) => x !== fb.id)
+                            : shareModal.firebaseIds.concat([fb.id]);
+                          setShareModal({ ...shareModal, firebaseIds: next, createdUrl: '' });
+                        }
+                      }),
+                      h('span', { style: { fontWeight: 700 } }, fb.label),
+                      h('span', { className: 'vx-mono', style: { fontSize: 10, color: 'var(--vx-online)', marginLeft: 'auto' } }, fb.online_devices + ' on')
+                    );
+                  })
+                )
+              ),
+              h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 10 } },
+                h('button', { type: 'button', className: shareModal.timed ? 'vx-btn-volt' : 'vx-btn-ghost', onClick: () => setShareModal({ ...shareModal, timed: true, createdUrl: '' }) }, 'Timed Expiry'),
+                h('button', { type: 'button', className: !shareModal.timed ? 'vx-btn-volt' : 'vx-btn-ghost', onClick: () => setShareModal({ ...shareModal, timed: false, createdUrl: '' }) }, 'Permanent')
+              ),
+              shareModal.timed && h('div', { style: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 } },
+                h('input', { type: 'number', min: '0.1', step: '0.1', max: '8760', className: 'vx-input vx-mono', style: { width: 96 }, value: shareModal.hours, onChange: (e) => setShareModal({ ...shareModal, hours: e.target.value }) }),
+                h('span', { className: 'vx-mono', style: { fontSize: 11, color: 'var(--vx-text-muted)' } }, 'hours')
+              ),
+              h('button', { type: 'submit', disabled: !shareModal.firebaseIds.length, className: 'vx-btn-volt', style: { width: '100%' } }, 'Generate Cloud Link'),
+              shareModal.createdUrl && h('div', { style: { marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--vx-border)' } },
+                h('label', { className: 'vx-label' }, 'Ready — Tap to Copy'),
+                h('div', { className: 'vx-key-row' },
+                  h('span', { className: 'vx-key-txt', style: { color: 'var(--vx-volt)' } }, shareModal.createdUrl),
+                  h('button', { type: 'button', className: 'vx-mini-btn volt', onClick: () => copyTxt(shareModal.createdUrl, () => showToast('Link copied')) }, 'Copy')
+                )
+              )
+            )
+          ),
+
+          toast && h('div', { className: 'vx-toast' + (toast.isErr ? ' err' : '') }, toast.msg)
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(h(AdminApp));
+    })();
+  </script>
+</body>
+</html>
